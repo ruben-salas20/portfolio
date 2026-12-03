@@ -8,7 +8,7 @@
 export const skills = {
   use: ['Python', 'Java', 'Docker', 'llama.cpp', 'Ollama', 'Git', 'Linux'],
   learning: {
-    en: ['agents and tool calling', 'MCP', 'FastAPI', 'LangGraph'],
-    es: ['agentes y tool calling', 'MCP', 'FastAPI', 'LangGraph'],
+    en: ['transformers', 'LLM inference', 'quantization'],
+    es: ['transformers', 'inferencia de LLM', 'cuantización'],
   },
 };

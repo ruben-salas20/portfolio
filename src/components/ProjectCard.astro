@@ -7,7 +7,7 @@
  * un <article> y no un <a> envolvente: puede haber dos destinos o ninguno, y
  * anidar enlaces dentro de un <a> no es HTML válido.
  */
-import { forLang, showAuthorship, type Project } from '../data/projects';
+import { forLang, repoUrl as toRepoUrl, showAuthorship, type Project } from '../data/projects';
 import { t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -20,7 +20,7 @@ const tr = t(lang);
 // Sin `repo` el proyecto es privado: se describe, pero no se enlaza a un 404.
 const repo = forLang(project.repo, lang);
 const name = forLang(project.name, lang);
-const repoUrl = repo ? `https://github.com/ruben-salas20/${repo}` : null;
+const repoUrl = repo ? toRepoUrl(repo) : null;
 ---
 
 <article class="project">
@@ -46,6 +46,7 @@ const repoUrl = repo ? `https://github.com/ruben-salas20/${repo}` : null;
     {project.stack.join(' · ')}
     {!repoUrl && <> — {tr.work.privateRepo}</>}
     {project.live && <> — <a href={project.live}>{tr.work.liveSite}</a></>}
+    {project.model && <> — <a href={project.model}>{tr.work.model}</a></>}
     {project.page && <> — <a href={project.page[lang]}>{tr.work.recipesPage}</a></>}
   </p>
 </article>

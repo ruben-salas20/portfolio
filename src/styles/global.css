@@ -449,6 +449,11 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* El cargo, en la experiencia: entre el nombre de la empresa y la descripción. */
+.project .role {
+  color: var(--muted);
+}
+
 .project .meta {
   color: var(--muted);
   font-size: 0.8125rem;

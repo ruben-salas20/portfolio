@@ -14,8 +14,9 @@
  */
 import type { APIRoute } from 'astro';
 import { t, contactInfo } from '../i18n/ui';
-import { forLang, projects, showAuthorship } from '../data/projects';
+import { forLang, projects, repoUrl, showAuthorship } from '../data/projects';
 import { skills } from '../data/skills';
+import { experience } from '../data/experience';
 import { getArticles, articleHref, articlesPath, feedPath } from '../data/articles';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -30,9 +31,10 @@ export const GET: APIRoute = async ({ site }) => {
   const projectLines = projects.map((project) => {
     const repo = forLang(project.repo, 'en');
     const links: string[] = [
-      repo ? `[Repository](${contactInfo.github}/${repo})` : 'Repository: private',
+      repo ? `[Repository](${repoUrl(repo)})` : 'Repository: private',
     ];
     if (project.live) links.push(`[Live site](${project.live})`);
+    if (project.model) links.push(`[Model on Hugging Face](${project.model})`);
     const authorship = project.writtenByMe ? tr.work.writtenByMe : tr.work.aiDirected;
     const details = showAuthorship ? `${project.year}, ${authorship}` : project.year;
 
@@ -45,6 +47,14 @@ export const GET: APIRoute = async ({ site }) => {
       `- ${links.join('\n- ')}`,
     ].join('\n');
   });
+
+  const experienceLines = experience.map((job) =>
+    [
+      `### ${job.role.en}, ${job.url ? `[${job.company}](${job.url})` : job.company} (${job.period.en})`,
+      '',
+      job.desc.en,
+    ].join('\n'),
+  );
 
   // Los dos puntos del lead ("Log:") van fuera del enlace, no dentro.
   const nowLines = tr.now.items.map((item) =>
@@ -75,14 +85,18 @@ ${articleLines.join('\n')}
 
 > ${tr.about.intro}
 
-_Last updated: ${lastUpdated}. Time-sensitive claims below (such as the
-current stage of his degree) are accurate as of that date._
+_Last updated: ${lastUpdated}. Time-sensitive claims below (such as his
+current job or what he is learning) are accurate as of that date._
 
 This site is available in [Spanish](${base}/) (default) and [English](${base}/en/).
 
 ## How I work
 
 ${tr.about.howIWork}
+
+## Experience
+
+${experienceLines.join('\n\n')}
 
 ## Now
 

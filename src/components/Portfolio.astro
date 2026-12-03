@@ -10,6 +10,7 @@ import ProjectCard from './ProjectCard.astro';
 import Scene from './Scene.astro';
 import SiteHeader from './SiteHeader.astro';
 import { t, type Lang } from '../i18n/ui';
+import { experience } from '../data/experience';
 import { projects } from '../data/projects';
 import { skills } from '../data/skills';
 
@@ -40,12 +41,31 @@ const showScene = false;
       <p>{tr.about.howIWork}</p>
     </Section>
 
+    <Section title={tr.experience.title}>
+      {
+        experience.map((job) => (
+          <article class="project">
+            <div class="project-head">
+              {job.url ? (
+                <a href={job.url} class="project-name">{job.company}</a>
+              ) : (
+                <span class="project-name">{job.company}</span>
+              )}
+              <span class="year">{job.period[lang]}</span>
+            </div>
+            <p class="role">{job.role[lang]}</p>
+            <p>{job.desc[lang]}</p>
+          </article>
+        ))
+      }
+    </Section>
+
     <Section title={tr.now.title} scene={showScene ? 'right' : undefined}>
       <ul class="now">
         {
           tr.now.items.map((item) => (
             // En una sola línea: un salto entre el lead y el texto mete un
-            // espacio antes de la coma ("harness , mi agente…").
+            // espacio antes de la coma ("visor , una app…").
             <li>{'href' in item ? <a href={item.href}>{item.lead}</a> : <strong>{item.lead}</strong>}{item.text}</li>
           ))
         }

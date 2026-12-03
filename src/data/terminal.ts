@@ -11,8 +11,9 @@
  * a clientes de terminal.
  */
 import { t, contactInfo, type Lang } from '../i18n/ui';
-import { forLang, projects } from './projects';
+import { forLang, projects, repoUrl } from './projects';
 import { skills } from './skills';
+import { experience } from './experience';
 import { getArticles, articleHref, articlesPath, formatDate } from './articles';
 
 // 72 columnas en total: cabe en una terminal de 80 con margen.
@@ -66,6 +67,15 @@ export async function terminalCard(lang: Lang, site: URL) {
   section(tr.about.title);
   out.push(...wrap(tr.about.howIWork));
 
+  section(tr.experience.title);
+  experience.forEach((job, i) => {
+    if (i > 0) out.push('');
+    out.push(row(job.company, job.period[lang]));
+    out.push(dim(job.role[lang]));
+    out.push(...wrap(job.desc[lang]));
+    if (job.url) out.push(link(job.url));
+  });
+
   section(tr.now.title);
   tr.now.items.forEach((item, i) => {
     if (i > 0) out.push('');
@@ -82,8 +92,9 @@ export async function terminalCard(lang: Lang, site: URL) {
     out.push(row(forLang(project.name, lang), project.year));
     out.push(...wrap(project.desc[lang]));
     out.push(dim(project.stack.join(' · ')));
-    out.push(repo ? link(`${contactInfo.github}/${repo}`) : dim(tr.work.privateRepo));
+    out.push(repo ? link(repoUrl(repo)) : dim(tr.work.privateRepo));
     if (project.live) out.push(link(project.live));
+    if (project.model) out.push(link(project.model));
   });
 
   section(tr.skills.title);

@@ -14,10 +14,10 @@ export const defaultLang: Lang = 'es';
 export const ui = {
   en: {
     meta: {
-      title: 'Rubén Salas — Systems Engineering Student',
+      title: 'Rubén Salas — AI Engineer',
       description:
-        'Systems Engineering student at Universidad del Quindío, learning to build AI agents in Python.',
-      jobTitle: 'Systems Engineering student',
+        'AI Engineer at Hirevoice and Systems Engineering student. Learning how language models work inside to run them faster and with fewer resources.',
+      jobTitle: 'AI Engineer',
     },
     header: {
       available: 'Available for work',
@@ -30,34 +30,32 @@ export const ui = {
     about: {
       title: 'About',
       intro:
-        "Systems Engineering student at Universidad del Quindío, in Armenia, Colombia. I'm learning to build AI agents in Python.",
+        "AI Engineer at Hirevoice and Systems Engineering student. I'm learning how language models work inside to run them faster and with fewer resources.",
       howIWork:
-        "I work by defining the specifications and the process of each project, and I implement it by directing AI agents. I'm constantly developing my directing skills and my understanding of code, to sharpen my judgement and make better decisions. I also enjoy writing code by hand, even though it's becoming less and less efficient, so I do it more as a hobby and out of passion.",
+        "I work by defining the specifications and the process of each project, and I implement it by directing AI agents. I'm constantly developing how I direct them and my understanding of code, to sharpen my judgment and make better decisions. I also enjoy writing code by hand, even though it's becoming less and less efficient, so I do it more as a hobby and out of passion.",
     },
     now: {
       title: 'Now',
       // `lead` va en negrita; si hay `href`, el enlace es el `lead`.
       items: [
         {
-          lead: 'harness',
-          text: ', my agent written in Python. It already chats and compacts its context; now I’m adding tools.',
-        },
-        {
-          lead: 'Next on my roadmap:',
-          text: ' evals and tests, my own MCP server, connecting harness to it, rebuilding it with LangGraph and deploying it on AWS.',
+          lead: 'My study roadmap:',
+          text: ' models from scratch. The math, the transformer by hand, quantization and what inference costs; then building and training a small GPT.',
         },
         {
           lead: 'Local models:',
-          text: ' I run and benchmark them on my homelab, which has an RTX 3050 with 6 GB.',
+          text: ' I run and benchmark them on my homelab with a 6 GB RTX 3050.',
         },
       ],
     },
+    experience: { title: 'Experience' },
     work: {
       title: 'Projects',
       writtenByMe: 'written by me',
       aiDirected: 'AI-directed',
       privateRepo: 'private repository',
       liveSite: 'live site',
+      model: 'model on Hugging Face',
       recipesPage: 'read the recipes',
     },
     skills: {
@@ -85,7 +83,7 @@ export const ui = {
       title: 'Recipes',
       description: 'Measured recipes for running open models on modest local hardware.',
       intro:
-        'Measured recipes for running open models on modest local hardware: the exact command, the settings that won and the numbers behind them. I measure them on an RTX 3050 with 6 GB and on a CPU-only laptop.',
+        'Measured recipes for running open models on modest local hardware: the exact command, the settings that won and the numbers behind them. Tested on a 6 GB RTX 3050 and a CPU-only laptop.',
       image: 'Image models',
       text: 'Text models',
       kindTag: { image: 'Image model', text: 'Text model' },
@@ -113,10 +111,10 @@ export const ui = {
 
   es: {
     meta: {
-      title: 'Rubén Salas — Estudiante de Ingeniería de Sistemas',
+      title: 'Rubén Salas — AI Engineer',
       description:
-        'Estudiante de Ingeniería de Sistemas en la Universidad del Quindío, aprendiendo a construir agentes de IA con Python.',
-      jobTitle: 'Estudiante de Ingeniería de Sistemas',
+        'AI Engineer en Hirevoice y estudiante de Ingeniería de Sistemas. Aprendo cómo funcionan los modelos de lenguaje por dentro para ejecutarlos más rápido y con menos recursos.',
+      jobTitle: 'AI Engineer',
     },
     header: {
       available: 'Disponible para trabajar',
@@ -129,7 +127,7 @@ export const ui = {
     about: {
       title: 'Sobre mí',
       intro:
-        'Estudiante de Ingeniería de Sistemas en la Universidad del Quindío, en Armenia, Colombia. Estoy aprendiendo a construir agentes de IA con Python.',
+        'AI Engineer en Hirevoice y estudiante de Ingeniería de Sistemas. Estoy aprendiendo cómo funcionan los modelos de lenguaje por dentro para ejecutarlos más rápido y con menos recursos.',
       howIWork:
         'Trabajo definiendo las especificaciones y el proceso de cada proyecto, y lo implemento dirigiendo agentes de IA. Desarrollo constantemente mis habilidades de dirección y mi entendimiento del código, para mejorar mi criterio y tomar mejores decisiones. También disfruto escribir código a mano, aunque hoy es cada vez menos eficiente, así que lo hago más por hobby y por pasión.',
     },
@@ -137,25 +135,23 @@ export const ui = {
       title: 'Ahora',
       items: [
         {
-          lead: 'harness',
-          text: ', mi agente escrito en Python. Ya conversa y compacta el contexto; ahora le estoy añadiendo herramientas.',
-        },
-        {
-          lead: 'Lo que sigue en mi ruta:',
-          text: ' evals y tests, un servidor MCP propio, conectar harness a ese servidor, rehacerlo con LangGraph y desplegarlo en AWS.',
+          lead: 'Mi ruta de estudio:',
+          text: ' modelos desde cero. La matemática, el transformer a mano, la cuantización y cuánto cuesta la inferencia; después, construir y entrenar un GPT pequeño.',
         },
         {
           lead: 'Modelos locales:',
-          text: ' los ejecuto y los mido en mi homelab, que tiene una RTX 3050 de 6 GB.',
+          text: ' los ejecuto y los mido en mi homelab con una RTX 3050 de 6 GB.',
         },
       ],
     },
+    experience: { title: 'Experiencia' },
     work: {
       title: 'Proyectos',
       writtenByMe: 'escrito por mí',
       aiDirected: 'dirigido con IA',
       privateRepo: 'repositorio privado',
       liveSite: 'sitio web',
+      model: 'modelo en Hugging Face',
       recipesPage: 'leer las recetas',
     },
     skills: {
@@ -179,7 +175,7 @@ export const ui = {
       title: 'Recetas',
       description: 'Recetas medidas para ejecutar modelos abiertos en hardware local modesto.',
       intro:
-        'Recetas medidas para ejecutar modelos abiertos en hardware local modesto: el comando exacto, los ajustes ganadores y los números que los respaldan. Las mido en una RTX 3050 de 6 GB y en un portátil solo con CPU.',
+        'Recetas medidas para ejecutar modelos abiertos en hardware local modesto: el comando exacto, los ajustes ganadores y los números que los respaldan. Las pruebo en una RTX 3050 de 6 GB y en un portátil solo con CPU.',
       image: 'Modelos de imagen',
       text: 'Modelos de texto',
       kindTag: { image: 'Modelo de imagen', text: 'Modelo de texto' },
