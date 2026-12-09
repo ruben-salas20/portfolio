@@ -44,9 +44,9 @@ const repoUrl = repo ? toRepoUrl(repo) : null;
   <p>{project.desc[lang]}</p>
   <p class="meta">
     {project.stack.join(' · ')}
-    {!repoUrl && <> — {tr.work.privateRepo}</>}
-    {project.live && <> — <a href={project.live}>{tr.work.liveSite}</a></>}
-    {project.model && <> — <a href={project.model}>{tr.work.model}</a></>}
-    {project.page && <> — <a href={project.page[lang]}>{tr.work.recipesPage}</a></>}
+    {!repoUrl && <> · {tr.work.privateRepo}</>}
+    {project.live && <> · <a href={project.live}>{tr.work.liveSite}</a></>}
+    {project.model && <> · <a href={project.model}>{tr.work.model}</a></>}
+    {project.page && <> · <a href={project.page[lang]}>{tr.work.recipesPage}</a></>}
   </p>
 </article>

@@ -22,6 +22,8 @@
      control. */
   --control: light-dark(#949494, #626262);
   --available: light-dark(#15803d, #4ade80);
+  /* Serif con carácter solo en títulos; el texto corrido sigue en la fuente del sistema. */
+  --font-display: "IBM Plex Serif", Georgia, serif;
   color-scheme: light dark;
 }
 
@@ -46,6 +48,15 @@ body {
 h1,
 h2 {
   text-wrap: balance;
+}
+
+.site-name,
+.section h2,
+.page-title,
+.prose h2,
+.prose h3,
+.recipe-group h2 {
+  font-family: var(--font-display);
 }
 
 p {

@@ -15,6 +15,7 @@
     "@astrojs/markdown-satteri": "^0.4.2",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
+    "@fontsource/ibm-plex-serif": "^5.3.1",
     "astro": "^7.3.5"
   }
 }
