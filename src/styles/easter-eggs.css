@@ -1,0 +1,571 @@
+/* ============================================================
+   Estilos de los easter eggs. Solo se cargan cuando el usuario
+   activa alguno (importación dinámica en playground.ts), así
+   que no añaden peso a la visita normal.
+   ============================================================ */
+
+/* ---- Notificación flotante (secretos y avisos) ---- */
+.ee-toast {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: min(340px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border: 1px solid var(--fg);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.2);
+  opacity: 0;
+  transform: translate(-50%, -10px);
+  pointer-events: none;
+  transition: opacity 120ms ease-out, transform 120ms ease-out;
+}
+
+.ee-toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ee-toast strong {
+  color: var(--available);
+  font-weight: 600;
+}
+
+.ee-toast span {
+  color: var(--muted);
+}
+
+/* ---- Barra flotante genérica (Token Vision / Quantize) ---- */
+.ee-hud {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  z-index: 1050;
+  translate: -50% 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 12px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+}
+
+.ee-hud-label {
+  font-weight: 600;
+}
+
+.ee-hud-stat {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ee-hud-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ee-btn {
+  padding: 4px 8px;
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ee-btn:hover {
+  border-color: var(--fg);
+}
+
+.ee-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.ee-btn[aria-pressed="true"],
+.ee-btn.active {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.ee-btn-accent {
+  border-color: var(--available);
+  color: var(--available);
+}
+
+/* ---- Token Vision (misma paleta AA que cortar.html) ---- */
+.ee-c0 { background: light-dark(#93c5fd, #1d4ed8); }
+.ee-c1 { background: light-dark(#86efac, #166534); }
+.ee-c2 { background: light-dark(#fcd34d, #854d0e); }
+.ee-c3 { background: light-dark(#f9a8d4, #be185d); }
+.ee-c4 { background: light-dark(#c4b5fd, #6d28d9); }
+
+.ee-tok-wrap {
+  overflow-wrap: anywhere;
+}
+
+.ee-tok {
+  display: inline;
+  padding: 0 2px;
+  border-radius: 3px;
+  color: var(--fg);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.ee-tok-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+}
+
+.ee-tok-space {
+  opacity: 0.55;
+}
+
+/* ---- Cuantización en vivo ---- */
+:root[data-ee-quant="q4"] main {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: -0.02em;
+}
+
+:root[data-ee-quant="q2"] main {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  filter: contrast(1.12);
+}
+
+:root[data-ee-quant="q2"] .section h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+:root[data-ee-quant="1bit"] {
+  --bg: light-dark(#ffffff, #000000);
+  --fg: light-dark(#000000, #ffffff);
+  --muted: light-dark(#000000, #ffffff);
+  --rule: light-dark(#000000, #ffffff);
+  --control: light-dark(#000000, #ffffff);
+  --available: light-dark(#000000, #ffffff);
+}
+
+:root[data-ee-quant="1bit"] body {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background-image: radial-gradient(color-mix(in srgb, var(--fg) 14%, transparent) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+:root[data-ee-quant="1bit"] .section {
+  border-top-width: 2px;
+}
+
+:root[data-ee-quant="1bit"] .available,
+:root[data-ee-quant="1bit"] .tag {
+  border-radius: 0;
+  border-width: 2px;
+}
+
+.ee-vram-bar {
+  display: inline-block;
+  width: 64px;
+  height: 8px;
+  border: 1px solid var(--control);
+  border-radius: 999px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.ee-vram-fill {
+  display: block;
+  height: 100%;
+  background: var(--available);
+  transition: width 220ms ease-out;
+}
+
+.ee-vram-fill.hot {
+  background: #d97757;
+}
+
+/* ---- Terminal interactiva ---- */
+.ee-term-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.ee-term {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: min(520px, 85vh);
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+  overflow: hidden;
+}
+
+.ee-term-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.ee-term-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.ee-term-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--available);
+}
+
+.ee-term-log {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ee-term-line {
+  margin: 0 0 4px;
+}
+
+.ee-term-line.cmd {
+  color: var(--available);
+  font-weight: 600;
+}
+
+.ee-term-line.muted {
+  color: var(--muted);
+}
+
+.ee-term-line.accent {
+  color: #d97757;
+}
+
+.ee-term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.ee-term-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.ee-term-prompt {
+  color: var(--available);
+  font-weight: 600;
+}
+
+.ee-term-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  outline: none;
+}
+
+/* ---- Dock interactivo de agentes Clawd + Rubén ---- */
+.ee-agents-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1020;
+  max-width: 48rem;
+  margin: 0 auto;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 0.22);
+  overflow: hidden;
+}
+
+.ee-agents-stage {
+  position: relative;
+  height: 112px;
+  border-bottom: 1px solid var(--rule);
+  cursor: crosshair;
+  overflow: hidden;
+  user-select: none;
+}
+
+.ee-agents-stage-hint {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: var(--muted);
+  font: 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  pointer-events: none;
+}
+
+.ee-agents-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ---- Minijuego Arcade: Agent Ops ---- */
+.ee-arcade-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.ee-arcade {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.45);
+  overflow: hidden;
+}
+
+.ee-arcade-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ee-arcade-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ee-arcade-stats span {
+  color: var(--muted);
+}
+
+.ee-arcade-stats strong {
+  color: var(--fg);
+}
+
+.ee-arcade-arena {
+  position: relative;
+  height: 280px;
+  background: radial-gradient(color-mix(in srgb, var(--muted) 25%, transparent) 1px, transparent 1px) 0 0 / 16px 16px;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.ee-arcade-floor {
+  position: absolute;
+  right: 0;
+  bottom: 34px;
+  left: 0;
+  height: 1px;
+  background: var(--control);
+}
+
+.ee-arcade-server {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border: 1px solid var(--control);
+  border-radius: 4px;
+  background: var(--bg);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.ee-arcade-server.hit {
+  border-color: #d97757;
+  color: #d97757;
+}
+
+.ee-arcade-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.ee-arcade-overlay[hidden] {
+  display: none;
+}
+
+.ee-arcade-overlay h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.ee-arcade-overlay p {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+.ee-arcade-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ee-arcade-entity {
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  z-index: 5;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.ee-arcade-entity svg {
+  display: block;
+}
+
+.ee-arcade-tag {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 0 5px;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.ee-arcade-tag.power {
+  border-color: var(--available);
+  color: var(--available);
+}
+
+.ee-arcade-aim {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  translate: -50% 0;
+  color: var(--available);
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* ---- Lluvia breve de tokens (burst) ---- */
+.ee-burst {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1300;
+  pointer-events: none;
+}
+
+.ee-burst-chip {
+  position: absolute;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--fg);
+  font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  animation: ee-burst 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ee-burst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .ee-toast {
+    top: 10px;
+  }
+  .ee-arcade-arena {
+    height: 240px;
+  }
+}

@@ -91,6 +91,8 @@ export const ui = {
     terminal: {
       allArticles: 'All articles',
       otherLang: 'En español: curl https://rubensalas.dev',
+      footerCurl: 'curl rubensalas.dev/en',
+      footerHint: 'Open interactive terminal (/)',
     },
     // Bocadillos de la escena de los márgenes: frases de una o dos palabras.
     scene: {
@@ -177,6 +179,8 @@ export const ui = {
     terminal: {
       allArticles: 'Todos los artículos',
       otherLang: 'In English: curl https://rubensalas.dev/en',
+      footerCurl: 'curl rubensalas.dev',
+      footerHint: 'Abrir terminal interactiva (/)',
     },
     scene: {
       name: 'Rubén',

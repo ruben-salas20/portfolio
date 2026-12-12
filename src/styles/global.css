@@ -479,6 +479,55 @@ a:focus-visible {
   margin: 0;
 }
 
+/* ---- Pie discreto: pista de `curl` y puerta a la terminal interactiva ---- */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.footer-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+
+.footer-trigger:hover {
+  color: var(--fg);
+}
+
+.footer-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.footer-secrets {
+  padding: 0 5px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--available);
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-secrets[hidden] {
+  display: none;
+}
+
 /* ---- Artículos: lista y página de cada uno ---- */
 .page-title {
   margin: 0 0 8px;

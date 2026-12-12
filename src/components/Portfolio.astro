@@ -102,6 +102,28 @@ const showScene = false;
     </Section>
   </main>
 
+  <footer class="site-footer" data-ee-ignore>
+    <button
+      type="button"
+      class="footer-trigger"
+      data-ee-open
+      title={tr.terminal.footerHint}
+      aria-label={tr.terminal.footerHint}
+    >
+      <code>{tr.terminal.footerCurl}</code>
+    </button>
+    <button
+      type="button"
+      class="footer-trigger"
+      data-ee-open
+      title={tr.terminal.footerHint}
+      aria-label={tr.terminal.footerHint}
+    >
+      <span class="footer-secrets" data-ee-count hidden></span>
+      <span aria-hidden="true">&gt;_</span>
+    </button>
+  </footer>
+
   {showScene && <Scene lang={lang} />}
 </Layout>
 
