@@ -63,7 +63,7 @@ export const projects: Project[] = [
     // La cifra del formato sale de la ficha del modelo en Hugging Face.
     desc: {
       en: 'The first model from ColIA, the open AI lab I started in Colombia. It translates English into Spanish on your own computer and keeps HTML and Markdown intact: 210 of 213 texts kept their format, the best score among the models I tested. It is a LoRA fine-tune of LFM3-1.7B-Base.',
-      es: 'El primer modelo de ColIA, el laboratorio de IA abierta que empecé en Colombia. Traduce de inglés a español en tu propio equipo y conserva el HTML y el Markdown: 210 de 213 textos mantuvieron su formato, la mejor cifra entre los modelos que medí. Parte de LFM3-1.7B-Base, con un fine-tuning con LoRA.',
+      es: 'El primer modelo de ColIA, el laboratorio de IA abierta que empecé en Colombia. Traduce de inglés a español en tu propio equipo y conserva el HTML y el Markdown: 210 de 213 textos mantuvieron su formato, la mejor cifra entre los modelos que medí. Es un fine-tuning con LoRA sobre LFM3-1.7B-Base.',
     },
   },
   {
@@ -81,7 +81,7 @@ export const projects: Project[] = [
   {
     // Repositorio privado: es código interno de un negocio en operación.
     repo: null,
-    name: 'Vaecos tracking',
+    name: 'Vaecos Tracking',
     year: '2026',
     writtenByMe: false,
     stack: ['Python', 'Flask', 'SQLite', 'Playwright', 'AWS'],

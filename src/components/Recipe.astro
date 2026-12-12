@@ -19,9 +19,31 @@ const tr = t(lang);
 const { Content } = await render(recipe);
 const paths = { es: recipeHref('es', model), en: recipeHref('en', model) };
 const readme = lang === 'es' ? 'README.es.md' : 'README.md';
+const metaDescription = tr.recipes.metaDescription
+  .replace('{model}', model)
+  .replace('{summary}', summary);
+const site = Astro.site!;
+const pageUrl = new URL(paths[lang], site).toString();
+const recipeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description: metaDescription,
+  inLanguage: lang,
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  author: { '@id': `${site.origin}/#person` },
+};
 ---
 
-<Layout title={`${title} — Rubén Salas`} description={summary} lang={lang} paths={paths}>
+<Layout
+  title={`${title} — Rubén Salas`}
+  description={metaDescription}
+  lang={lang}
+  paths={paths}
+  ogType="article"
+  schema={recipeSchema}
+>
   <SiteHeader lang={lang} otherLangHref={paths[lang === 'es' ? 'en' : 'es']} />
 
   <main>

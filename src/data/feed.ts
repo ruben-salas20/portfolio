@@ -5,7 +5,7 @@
  */
 import rss from '@astrojs/rss';
 import { t, type Lang } from '../i18n/ui';
-import { getArticles, articleHref } from './articles';
+import { getArticles, articleHref, articlesPath } from './articles';
 
 export async function articlesFeed(lang: Lang, site: URL) {
   const tr = t(lang);
@@ -14,7 +14,7 @@ export async function articlesFeed(lang: Lang, site: URL) {
   return rss({
     title: `${tr.articles.title} — Rubén Salas`,
     description: tr.articles.description,
-    site,
+    site: new URL(articlesPath[lang], site),
     customData: `<language>${lang}</language>`,
     items: articles.map((article) => ({
       title: article.entry.data.title,

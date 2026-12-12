@@ -13,12 +13,14 @@ import { t, type Lang } from '../i18n/ui';
 import { experience } from '../data/experience';
 import { projects } from '../data/projects';
 import { skills } from '../data/skills';
+import { getArticles, articleHref, articlesPath, formatDate } from '../data/articles';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const tr = t(lang);
+const recentArticles = (await getArticles(lang)).slice(0, 3);
 
 // El español vive en la raíz y el inglés en /en/.
 const otherLangHref = lang === 'es' ? '/en/' : '/';
@@ -46,11 +48,9 @@ const showScene = false;
         experience.map((job) => (
           <article class="project">
             <div class="project-head">
-              {job.url ? (
-                <a href={job.url} class="project-name">{job.company}</a>
-              ) : (
-                <span class="project-name">{job.company}</span>
-              )}
+              <h3 class="project-name">
+                {job.url ? <a href={job.url}>{job.company}</a> : job.company}
+              </h3>
               <span class="year">{job.period[lang]}</span>
             </div>
             <p class="role">{job.role[lang]}</p>
@@ -60,17 +60,31 @@ const showScene = false;
       }
     </Section>
 
-    <Section title={tr.now.title} scene={showScene ? 'right' : undefined}>
-      <ul class="now">
-        {
-          tr.now.items.map((item) => (
-            // En una sola línea: un salto entre el lead y el texto mete un
-            // espacio antes de la coma ("visor , una app…").
-            <li>{'href' in item ? <a href={item.href}>{item.lead}</a> : <strong>{item.lead}</strong>}{item.text}</li>
-          ))
-        }
-      </ul>
-    </Section>
+    {
+      recentArticles.length > 0 && (
+        <Section title={tr.articles.title} scene={showScene ? 'right' : undefined}>
+          {recentArticles.map((article) => (
+            <article class="project">
+              <div class="project-head">
+                <h3 class="project-name">
+                  <a href={articleHref(lang, article.slug)} lang={article.lang}>
+                    {article.entry.data.title}
+                  </a>
+                </h3>
+                {article.lang !== lang && <span class="tag">{tr.articles.otherLangTag}</span>}
+                <time class="year" datetime={article.entry.data.date.toISOString().slice(0, 10)}>
+                  {formatDate(article.entry.data.date, lang)}
+                </time>
+              </div>
+              <p lang={article.lang}>{article.entry.data.description}</p>
+            </article>
+          ))}
+          <p class="section-more muted">
+            <a href={articlesPath[lang]}>{tr.articles.back} →</a>
+          </p>
+        </Section>
+      )
+    }
 
     <Section title={tr.work.title} scene={showScene ? 'left' : undefined}>
       {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
@@ -78,8 +92,10 @@ const showScene = false;
 
     <Section title={tr.skills.title}>
       <dl class="skills">
-        <dt>{tr.skills.use}</dt>
-        <dd>{skills.use.join(', ')}</dd>
+        <dt>{tr.skills.areas}</dt>
+        <dd>{skills.areas[lang].join(', ')}</dd>
+        <dt>{tr.skills.tools}</dt>
+        <dd>{skills.tools.join(', ')}</dd>
         <dt>{tr.skills.learning}</dt>
         <dd>{skills.learning[lang].join(', ')}</dd>
       </dl>

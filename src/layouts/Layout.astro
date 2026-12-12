@@ -23,6 +23,14 @@ interface Props {
   paths?: Record<Lang, string> | null;
   /** Si otra página tiene el mismo contenido, su ruta. */
   canonicalPath?: string;
+  /** Tipo Open Graph: `article` en artículos, `website` en el resto. */
+  ogType?: 'website' | 'article';
+  /** Fecha de publicación del artículo (para `article:published_time`). */
+  publishedTime?: Date;
+  /** Datos estructurados adicionales (p. ej., BlogPosting o TechArticle). */
+  schema?: Record<string, unknown>;
+  /** Evita que buscadores indexen páginas como el 404. */
+  noindex?: boolean;
 }
 
 const {
@@ -31,10 +39,14 @@ const {
   lang,
   paths = { es: '/', en: '/en/' },
   canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  publishedTime,
+  schema,
+  noindex = false,
 } = Astro.props;
 const tr = t(lang);
 
-// `Astro.site` sale de `site` en astro.config.mjs (con www: es el host
+// `Astro.site` sale de `site` en astro.config.mjs (sin www: es el host
 // canónico real). Todas las URLs absolutas de abajo se derivan de ahí.
 const site = Astro.site!;
 const canonical = new URL(canonicalPath, site);
@@ -55,12 +67,18 @@ const alternates = paths
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${site.origin}/#person`,
   name: 'Rubén Salas',
   alternateName: 'Ruben Salas',
   url: site.toString(),
   image: ogImage.toString(),
   jobTitle: tr.meta.jobTitle,
   description: tr.meta.description,
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Hirevoice',
+    url: 'https://hirevoice.com',
+  },
   email: `mailto:${contactInfo.email}`,
   address: {
     '@type': 'PostalAddress',
@@ -70,6 +88,13 @@ const personSchema = {
   },
   sameAs: [contactInfo.github, contactInfo.linkedin, contactInfo.x],
   knowsLanguage: ['es', 'en'],
+  knowsAbout: [
+    'Artificial Intelligence',
+    'Large Language Models',
+    'LLM Inference',
+    'Quantization',
+    'AI Agents',
+  ],
 };
 ---
 
@@ -111,9 +136,10 @@ const personSchema = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <!-- URL oficial de esta página, y su equivalente en el otro idioma -->
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {
       alternates.map((alt) => (
         <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
@@ -129,16 +155,28 @@ const personSchema = {
     />
 
     <!-- Open Graph: cómo se ve el sitio al compartirlo en redes -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Rubén Salas" />
     <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
-    <meta
-      property="og:locale:alternate"
-      content={lang === 'es' ? 'en_US' : 'es_CO'}
-    />
+    {
+      paths && (
+        <meta
+          property="og:locale:alternate"
+          content={lang === 'es' ? 'en_US' : 'es_CO'}
+        />
+      )
+    }
+    {
+      ogType === 'article' && publishedTime && (
+        <>
+          <meta property="article:published_time" content={publishedTime.toISOString()} />
+          <meta property="article:author" content="Rubén Salas" />
+        </>
+      )
+    }
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -154,6 +192,14 @@ const personSchema = {
       type="application/ld+json"
       set:html={JSON.stringify(personSchema)}
     />
+    {
+      schema && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(schema)}
+        />
+      )
+    }
   </head>
 
   <body>

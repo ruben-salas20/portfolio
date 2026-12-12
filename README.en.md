@@ -16,14 +16,14 @@
   </picture>
 </p>
 
-I'm Rubén Salas, a Systems Engineering student at Universidad del Quindío in Armenia, Colombia. This repository holds the code of my portfolio.
+I'm Rubén Salas, an AI Engineer at Hirevoice and a Systems Engineering student at Universidad del Quindío in Armenia, Colombia. This repository holds the code of my portfolio.
 
 ## What's in it
 
 - **Two languages.** Spanish lives at the root (`/`) and English under `/en/`.
-- **My projects, my tech stack and what I'm doing now**, on a single page.
-- **Articles** in Markdown, with RSS (`/rss.xml` and `/en/rss.xml`).
-- **A pixel art scene** that shows how I work: I build by directing AI agents.
+- **My experience, recent articles, projects and skills**, on a single page.
+- **Articles** in Markdown, with interactive artifacts and RSS (`/rss.xml` and `/en/rss.xml`).
+- **Recipes** synced from [`ruben-salas20/recipes`](https://github.com/ruben-salas20/recipes) for running open models on modest hardware.
 - **Light and dark mode.**
 - **Terminal version.** Open the site with `curl`, `wget`, HTTPie or `xh` and you get the home page as colored text.
 - **`/llms.txt`**, a plain-text summary of the site for language models.
@@ -57,11 +57,13 @@ The site runs at `http://localhost:4321`.
 | Path                    | Contents                                          |
 | :---------------------- | :------------------------------------------------ |
 | `src/i18n/ui.ts`        | Every interface text, in both languages           |
+| `src/data/experience.ts`| My work experience                                |
 | `src/data/projects.ts`  | My projects, in the order they appear on the page |
-| `src/data/skills.ts`    | The tech I use and what I'm learning              |
+| `src/data/skills.ts`    | My focus areas, tools and what I'm learning       |
 | `src/content/articles/` | My articles, one folder per article               |
+| `src/loaders/recipes.ts`| Fetches recipes from the `recipes` repo on build  |
 | `src/components/`       | The building blocks of the page                   |
-| `src/scripts/`          | The pixel art scene                               |
+| `src/scripts/`          | Media players, copy button and optional scene     |
 | `public/`               | Icons, share image and static files               |
 | `vercel.json`           | The rules that serve the terminal version         |
 
@@ -74,3 +76,4 @@ Vercel deploys whatever is on the `main` branch on GitHub. A change that only ex
 - Email: [rubensalas0907@gmail.com](mailto:rubensalas0907@gmail.com)
 - GitHub: [ruben-salas20](https://github.com/ruben-salas20)
 - LinkedIn: [ruben-salas17](https://www.linkedin.com/in/ruben-salas17/)
+- X: [@rubensalas_dev](https://x.com/rubensalas_dev)

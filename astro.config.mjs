@@ -20,6 +20,32 @@ function hasPublishedVersion(slug, lang) {
   return !/^draft:\s*true\s*$/m.test(frontmatter);
 }
 
+// Empareja las rutas bilingües para los hreflang del sitemap: @astrojs/sitemap
+// solo enlaza automáticamente páginas con el mismo slug, así que /articulos/ vs
+// /en/articles/ y /recetas/ vs /en/recipes/ quedarían sin alternativa.
+function pairedPaths(pathname) {
+  if (pathname === '/' || pathname === '/en/') return { es: '/', en: '/en/' };
+  if (pathname === '/articulos/' || pathname === '/en/articles/') {
+    return { es: '/articulos/', en: '/en/articles/' };
+  }
+  if (pathname === '/recetas/' || pathname === '/en/recipes/') {
+    return { es: '/recetas/', en: '/en/recipes/' };
+  }
+  const article = pathname.match(/^\/(?:articulos|en\/articles)\/([^/]+)\/$/);
+  if (article) {
+    const slug = article[1];
+    if (hasPublishedVersion(slug, 'es') && hasPublishedVersion(slug, 'en')) {
+      return { es: `/articulos/${slug}/`, en: `/en/articles/${slug}/` };
+    }
+    return null;
+  }
+  const recipe = pathname.match(/^\/(?:recetas|en\/recipes)\/([^/]+)\/$/);
+  if (recipe) {
+    return { es: `/recetas/${recipe[1]}/`, en: `/en/recipes/${recipe[1]}/` };
+  }
+  return null;
+}
+
 // https://astro.build/config
 export default defineConfig({
   // Dominio de producción. OJO: va SIN "www" — en Vercel, www redirige al
@@ -31,20 +57,31 @@ export default defineConfig({
   site: 'https://rubensalas.dev',
 
   // Genera /sitemap-index.xml declarando las dos locales y sus alternates.
-  // La integración no lee el bloque `i18n` de abajo: repite aquí los
-  // idiomas, así que si cambian hay que tocar los dos bloques.
   integrations: [
     sitemap({
       // Las versiones de respaldo de los artículos no entran: repiten el
       // texto del otro idioma y su canonical apunta a él (ver Article.astro).
       filter: (page) => {
-        const match = new URL(page).pathname.match(/^\/(articulos|en\/articles)\/([^/]+)\/$/);
+        const pathname = new URL(page).pathname;
+        if (pathname === '/404/' || pathname === '/404.html') return false;
+        const match = pathname.match(/^\/(articulos|en\/articles)\/([^/]+)\/$/);
         if (!match) return true;
         return hasPublishedVersion(match[2], match[1] === 'articulos' ? 'es' : 'en');
       },
-      i18n: {
-        defaultLocale: 'es',
-        locales: { es: 'es', en: 'en' },
+      serialize: (item) => {
+        const url = new URL(item.url);
+        const pair = pairedPaths(url.pathname);
+        if (!pair) return item;
+        const esUrl = new URL(pair.es, url.origin).toString();
+        const enUrl = new URL(pair.en, url.origin).toString();
+        return {
+          ...item,
+          links: [
+            { lang: 'es', url: esUrl },
+            { lang: 'en', url: enUrl },
+            { lang: 'x-default', url: esUrl },
+          ],
+        };
       },
     }),
   ],

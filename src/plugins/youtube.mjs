@@ -67,7 +67,7 @@ export const youtube = {
   element: {
     filter: ['p'],
     // Devolver un nodo sustituye al párrafo; no devolver nada lo deja igual.
-    visit(node) {
+    visit(node, ctx) {
       const content = node.children.filter((c) => !isBlank(c));
       const link = content[0];
       if (content.length !== 1 || link.type !== 'element' || link.tagName !== 'a') return;
@@ -76,7 +76,8 @@ export const youtube = {
       if (!id) return;
       // Un enlace pegado sin más tiene la URL como texto: no sirve de título.
       const text = textOf(link).trim();
-      return facade(id, href, text && text !== href ? text : 'Vídeo de YouTube');
+      const fallback = /\/en\.md$/.test(ctx?.fileURL?.pathname ?? '') ? 'YouTube video' : 'Vídeo de YouTube';
+      return facade(id, href, text && text !== href ? text : fallback);
     },
   },
 };

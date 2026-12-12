@@ -25,6 +25,21 @@ const tr = t(lang);
 const { Content } = await render(entry);
 const paths = { es: articleHref('es', slug), en: articleHref('en', slug) };
 const isFallback = article.lang !== lang;
+const canonicalPath = paths[article.bilingual ? lang : article.lang];
+const site = Astro.site!;
+const canonicalUrl = new URL(canonicalPath, site).toString();
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.date.toISOString(),
+  inLanguage: article.lang,
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  image: new URL('/og-image.png', site).toString(),
+  author: { '@id': `${site.origin}/#person` },
+};
 ---
 
 <Layout
@@ -32,7 +47,10 @@ const isFallback = article.lang !== lang;
   description={entry.data.description}
   lang={lang}
   paths={article.bilingual ? paths : null}
-  canonicalPath={paths[article.bilingual ? lang : article.lang]}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  publishedTime={entry.data.date}
+  schema={articleSchema}
 >
   <SiteHeader lang={lang} otherLangHref={paths[lang === 'es' ? 'en' : 'es']} />
 

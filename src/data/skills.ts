@@ -1,14 +1,39 @@
 /**
- * Tecnologías, en dos listas: lo que uso y lo que estoy aprendiendo.
- * Criterio para `use`: solo lo que sé usar por mi cuenta, sin IA. Lo que aparece
- * en proyectos dirigidos con IA no entra aquí por el mero hecho de aparecer.
- * Los nombres de tecnología no se traducen; los temas de `learning` sí.
+ * Habilidades, en tres listas: en qué trabajo, herramientas que opero y qué
+ * estoy aprendiendo.
+ * Criterio: solo áreas y herramientas que Rubén opera o dirige realmente (con
+ * respaldo en su experiencia o proyectos), sin afirmar que escribe a mano lo
+ * que hizo un agente. En `learning`, solo lo que estudia ahora.
+ * Los nombres de herramientas no se traducen; las áreas y temas de `learning` sí.
  */
 
 export const skills = {
-  use: ['Python', 'Java', 'Docker', 'llama.cpp', 'Ollama', 'Git', 'Linux'],
+  areas: {
+    en: [
+      'evals and observability',
+      'fine-tuning (LoRA)',
+      'local inference',
+      'agent workflows (MCP, Agent Skills)',
+    ],
+    es: [
+      'evals y observabilidad',
+      'fine-tuning (LoRA)',
+      'inferencia local',
+      'flujos con agentes (MCP, Agent Skills)',
+    ],
+  },
+  tools: [
+    'llama.cpp',
+    'vLLM',
+    'GGUF',
+    'Hugging Face',
+    'Python',
+    'Docker',
+    'Git',
+    'Linux',
+  ],
   learning: {
-    en: ['transformers', 'LLM inference', 'quantization'],
-    es: ['transformers', 'inferencia de LLM', 'cuantización'],
+    en: ['LLMs and inference'],
+    es: ['LLMs e inferencia'],
   },
 };

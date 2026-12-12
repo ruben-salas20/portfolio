@@ -29,7 +29,11 @@ if (root && navigator.clipboard) {
 
     let timer: number | undefined;
     button.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(pre.textContent ?? '');
+      try {
+        await navigator.clipboard.writeText(pre.textContent ?? '');
+      } catch {
+        return;
+      }
       button.classList.add('done');
       button.setAttribute('aria-label', copied);
       button.title = copied;

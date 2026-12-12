@@ -16,14 +16,14 @@
   </picture>
 </p>
 
-Soy Rubén Salas, estudiante de Ingeniería de Sistemas en la Universidad del Quindío, en Armenia, Colombia. Este repositorio es el código de mi portafolio.
+Soy Rubén Salas, AI Engineer en Hirevoice y estudiante de Ingeniería de Sistemas en la Universidad del Quindío, en Armenia, Colombia. Este repositorio es el código de mi portafolio.
 
 ## Qué tiene
 
 - **Dos idiomas.** El español vive en la raíz (`/`) y el inglés en `/en/`.
-- **Mis proyectos, mis tecnologías y en qué ando ahora**, en una sola página.
-- **Artículos** en Markdown, con RSS (`/rss.xml` y `/en/rss.xml`).
-- **Una escena en pixel art** que ilustra cómo trabajo: dirijo agentes de IA para construir.
+- **Mi experiencia, artículos recientes, proyectos y habilidades**, en una sola página.
+- **Artículos** en Markdown, con artefactos interactivos y RSS (`/rss.xml` y `/en/rss.xml`).
+- **Recetas** sincronizadas desde [`ruben-salas20/recipes`](https://github.com/ruben-salas20/recipes) para ejecutar modelos abiertos en hardware modesto.
 - **Modo claro y oscuro.**
 - **Versión de terminal.** Si abres el sitio con `curl`, `wget`, HTTPie o `xh`, recibes la portada en texto con colores.
 - **`/llms.txt`**, un resumen del sitio en texto plano para modelos de lenguaje.
@@ -57,11 +57,13 @@ El sitio queda en `http://localhost:4321`.
 | Ruta                    | Contenido                                            |
 | :---------------------- | :--------------------------------------------------- |
 | `src/i18n/ui.ts`        | Todos los textos de la interfaz, en los dos idiomas  |
+| `src/data/experience.ts`| Mi experiencia laboral                               |
 | `src/data/projects.ts`  | Mis proyectos, en el orden en que salen en la página |
-| `src/data/skills.ts`    | Las tecnologías que uso y las que estoy aprendiendo  |
+| `src/data/skills.ts`    | Mis áreas de trabajo, herramientas y lo que aprendo  |
 | `src/content/articles/` | Mis artículos, una carpeta por artículo              |
+| `src/loaders/recipes.ts`| Descarga las recetas del repo `recipes` al compilar  |
 | `src/components/`       | Las piezas de la página                              |
-| `src/scripts/`          | La escena en pixel art                               |
+| `src/scripts/`          | Reproductores, botón de copiar y escena opcional     |
 | `public/`               | Iconos, imagen para compartir y archivos estáticos   |
 | `vercel.json`           | Las reglas que sirven la versión de terminal         |
 
@@ -74,3 +76,4 @@ Vercel publica lo que está en la rama `main` de GitHub. Un cambio que solo est�
 - Correo: [rubensalas0907@gmail.com](mailto:rubensalas0907@gmail.com)
 - GitHub: [ruben-salas20](https://github.com/ruben-salas20)
 - LinkedIn: [ruben-salas17](https://www.linkedin.com/in/ruben-salas17/)
+- X: [@rubensalas_dev](https://x.com/rubensalas_dev)

@@ -1,0 +1,30 @@
+---
+// Página 404 personalizada: mantiene el diseño del sitio y enlaza a los dos idiomas.
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { t } from '../i18n/ui';
+
+const tr = t('es');
+const trEn = t('en');
+---
+
+<Layout
+  title={`404 — ${tr.notFound.title} — Rubén Salas`}
+  description={tr.notFound.message}
+  lang="es"
+  paths={null}
+  noindex
+>
+  <SiteHeader lang="es" otherLangHref="/en/" />
+
+  <main>
+    <h1 class="page-title">404</h1>
+    <p>{tr.notFound.message}</p>
+    <p class="muted" lang="en">{trEn.notFound.message}</p>
+    <p class="section-more">
+      <a href="/">← {tr.notFound.home}</a>
+      <span class="muted" aria-hidden="true"> · </span>
+      <a href="/en/" lang="en">{trEn.notFound.home}</a>
+    </p>
+  </main>
+</Layout>

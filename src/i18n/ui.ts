@@ -16,11 +16,11 @@ export const ui = {
     meta: {
       title: 'Rubén Salas — AI Engineer',
       description:
-        'AI Engineer at Hirevoice and Systems Engineering student. Learning how language models work inside to run them faster and with fewer resources.',
+        'AI Engineer at Hirevoice and Systems Engineering student. I evaluate AI agents, fine-tune open models and study LLM inference on modest hardware.',
       jobTitle: 'AI Engineer',
     },
     header: {
-      available: 'Available for work',
+      available: 'Available for projects',
       articles: 'Articles',
       recipes: 'Recipes',
       email: 'Email',
@@ -30,23 +30,9 @@ export const ui = {
     about: {
       title: 'About',
       intro:
-        "AI Engineer at Hirevoice and Systems Engineering student. I'm learning how language models work inside to run them faster and with fewer resources.",
+        'AI Engineer at Hirevoice and Systems Engineering student. I evaluate AI agents, fine-tune and benchmark open models on modest hardware, and study how they work inside to run them faster and with fewer resources.',
       howIWork:
-        "I work by defining the specifications and the process of each project, and I implement it by directing AI agents. I'm constantly developing how I direct them and my understanding of code, to sharpen my judgment and make better decisions. I also enjoy writing code by hand, even though it's becoming less and less efficient, so I do it more as a hobby and out of passion.",
-    },
-    now: {
-      title: 'Now',
-      // `lead` va en negrita; si hay `href`, el enlace es el `lead`.
-      items: [
-        {
-          lead: 'My study roadmap:',
-          text: ' models from scratch. The math, the transformer by hand, quantization and what inference costs; then building and training a small GPT.',
-        },
-        {
-          lead: 'Local models:',
-          text: ' I run and benchmark them on my homelab with a 6 GB RTX 3050.',
-        },
-      ],
+        "I work by defining the specifications and the process of each project, and I implement it by directing AI agents. I'm constantly developing how I direct them and my understanding of code, to sharpen my judgment and make better decisions.",
     },
     experience: { title: 'Experience' },
     work: {
@@ -59,13 +45,15 @@ export const ui = {
       recipesPage: 'read the recipes',
     },
     skills: {
-      title: 'Technologies',
-      use: 'I use',
+      title: 'Skills',
+      areas: 'I work on',
+      tools: 'Tools',
       learning: 'Learning',
     },
     articles: {
       title: 'Articles',
-      description: 'Articles by Rubén Salas.',
+      description:
+        'Articles by Rubén Salas on artificial intelligence, language models and how they work inside, explained from scratch.',
       empty: 'No articles yet.',
       back: 'All articles',
       // Para un artículo que solo existe en el otro idioma.
@@ -82,6 +70,8 @@ export const ui = {
     recipes: {
       title: 'Recipes',
       description: 'Measured recipes for running open models on modest local hardware.',
+      metaDescription:
+        'Measured recipe for running {model} on local hardware: exact command, winning settings and benchmarks. {summary}.',
       intro:
         'Measured recipes for running open models on modest local hardware: the exact command, the settings that won and the numbers behind them. Tested on a 6 GB RTX 3050 and a CPU-only laptop.',
       image: 'Image models',
@@ -90,6 +80,11 @@ export const ui = {
       back: 'All recipes',
       repo: 'Repository on GitHub',
       onGithub: 'View on GitHub',
+    },
+    notFound: {
+      title: 'Page not found',
+      message: 'This page does not exist or has moved.',
+      home: 'Back to home',
     },
     // Versión de terminal (ver src/data/terminal.ts). `otherLang` va en el
     // otro idioma: lo lee quien no entiende este.
@@ -113,11 +108,11 @@ export const ui = {
     meta: {
       title: 'Rubén Salas — AI Engineer',
       description:
-        'AI Engineer en Hirevoice y estudiante de Ingeniería de Sistemas. Aprendo cómo funcionan los modelos de lenguaje por dentro para ejecutarlos más rápido y con menos recursos.',
+        'AI Engineer en Hirevoice y estudiante de Ingeniería de Sistemas. Evalúo agentes de IA, entreno modelos abiertos y estudio inferencia en hardware modesto.',
       jobTitle: 'AI Engineer',
     },
     header: {
-      available: 'Disponible para trabajar',
+      available: 'Disponible para proyectos',
       articles: 'Artículos',
       recipes: 'Recetas',
       email: 'Correo',
@@ -127,22 +122,9 @@ export const ui = {
     about: {
       title: 'Sobre mí',
       intro:
-        'AI Engineer en Hirevoice y estudiante de Ingeniería de Sistemas. Estoy aprendiendo cómo funcionan los modelos de lenguaje por dentro para ejecutarlos más rápido y con menos recursos.',
+        'AI Engineer en Hirevoice y estudiante de Ingeniería de Sistemas. Evalúo agentes de IA, entreno y mido modelos abiertos en hardware modesto, y estudio cómo funcionan por dentro para ejecutarlos más rápido y con menos recursos.',
       howIWork:
-        'Trabajo definiendo las especificaciones y el proceso de cada proyecto, y lo implemento dirigiendo agentes de IA. Desarrollo constantemente mis habilidades de dirección y mi entendimiento del código, para mejorar mi criterio y tomar mejores decisiones. También disfruto escribir código a mano, aunque hoy es cada vez menos eficiente, así que lo hago más por hobby y por pasión.',
-    },
-    now: {
-      title: 'Ahora',
-      items: [
-        {
-          lead: 'Mi ruta de estudio:',
-          text: ' modelos desde cero. La matemática, el transformer a mano, la cuantización y cuánto cuesta la inferencia; después, construir y entrenar un GPT pequeño.',
-        },
-        {
-          lead: 'Modelos locales:',
-          text: ' los ejecuto y los mido en mi homelab con una RTX 3050 de 6 GB.',
-        },
-      ],
+        'Trabajo definiendo las especificaciones y el proceso de cada proyecto, y lo implemento dirigiendo agentes de IA. Desarrollo constantemente mis habilidades de dirección y mi entendimiento del código, para mejorar mi criterio y tomar mejores decisiones.',
     },
     experience: { title: 'Experiencia' },
     work: {
@@ -155,13 +137,15 @@ export const ui = {
       recipesPage: 'leer las recetas',
     },
     skills: {
-      title: 'Tecnologías',
-      use: 'Uso',
+      title: 'Habilidades',
+      areas: 'Trabajo en',
+      tools: 'Herramientas',
       learning: 'Aprendiendo',
     },
     articles: {
       title: 'Artículos',
-      description: 'Artículos de Rubén Salas.',
+      description:
+        'Artículos de Rubén Salas sobre inteligencia artificial, modelos de lenguaje y cómo funcionan por dentro, explicados desde cero.',
       empty: 'Aún no hay artículos.',
       back: 'Todos los artículos',
       onlyOtherLang: 'Este artículo solo está en inglés.',
@@ -174,6 +158,8 @@ export const ui = {
     recipes: {
       title: 'Recetas',
       description: 'Recetas medidas para ejecutar modelos abiertos en hardware local modesto.',
+      metaDescription:
+        'Receta medida para ejecutar {model} en hardware local: comando exacto, ajustes ganadores y benchmarks. {summary}.',
       intro:
         'Recetas medidas para ejecutar modelos abiertos en hardware local modesto: el comando exacto, los ajustes ganadores y los números que los respaldan. Las pruebo en una RTX 3050 de 6 GB y en un portátil solo con CPU.',
       image: 'Modelos de imagen',
@@ -182,6 +168,11 @@ export const ui = {
       back: 'Todas las recetas',
       repo: 'Repositorio en GitHub',
       onGithub: 'Ver en GitHub',
+    },
+    notFound: {
+      title: 'Página no encontrada',
+      message: 'Esta página no existe o cambió de dirección.',
+      home: 'Volver al inicio',
     },
     terminal: {
       allArticles: 'Todos los artículos',

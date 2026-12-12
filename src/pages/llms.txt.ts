@@ -18,6 +18,7 @@ import { forLang, projects, repoUrl, showAuthorship } from '../data/projects';
 import { skills } from '../data/skills';
 import { experience } from '../data/experience';
 import { getArticles, articleHref, articlesPath, feedPath } from '../data/articles';
+import { getRecipes, recipeHref, recipesPath } from '../data/recipes';
 
 export const GET: APIRoute = async ({ site }) => {
   const tr = t('en');
@@ -35,6 +36,7 @@ export const GET: APIRoute = async ({ site }) => {
     ];
     if (project.live) links.push(`[Live site](${project.live})`);
     if (project.model) links.push(`[Model on Hugging Face](${project.model})`);
+    if (project.page) links.push(`[Read on this site](${base}${project.page.en})`);
     const authorship = project.writtenByMe ? tr.work.writtenByMe : tr.work.aiDirected;
     const details = showAuthorship ? `${project.year}, ${authorship}` : project.year;
 
@@ -56,13 +58,6 @@ export const GET: APIRoute = async ({ site }) => {
     ].join('\n'),
   );
 
-  // Los dos puntos del lead ("Log:") van fuera del enlace, no dentro.
-  const nowLines = tr.now.items.map((item) =>
-    'href' in item
-      ? `- [${item.lead.replace(/:$/, '')}](${item.href}):${item.text}`
-      : `- ${item.lead}${item.text}`,
-  );
-
   // Solo los 3 más recientes: el resto está en la lista y en el RSS. Cada
   // uno enlaza a su versión original: la de respaldo solo repite el texto.
   const articles = await getArticles('en');
@@ -77,6 +72,21 @@ export const GET: APIRoute = async ({ site }) => {
 Latest ${articleLines.length} of ${articles.length}. Some are only in Spanish. The [full list](${base}${articlesPath.en}) and the RSS feeds ([English](${base}${feedPath.en}), [Spanish](${base}${feedPath.es})) have all of them.
 
 ${articleLines.join('\n')}
+
+`
+    : '';
+
+  const recipes = await getRecipes('en');
+  const recipeLines = recipes.map(
+    (recipe) =>
+      `- [${recipe.data.model}](${base}${recipeHref('en', recipe.data.model)}): ${recipe.data.summary}`,
+  );
+  const recipesSection = recipes.length
+    ? `## Recipes
+
+${tr.recipes.description} Available in [English](${base}${recipesPath.en}) and [Spanish](${base}${recipesPath.es}).
+
+${recipeLines.join('\n')}
 
 `
     : '';
@@ -98,20 +108,17 @@ ${tr.about.howIWork}
 
 ${experienceLines.join('\n\n')}
 
-## Now
-
-${nowLines.join('\n')}
-
-## Projects
+${articlesSection}## Projects
 
 ${showAuthorship ? `Each project is labelled "${tr.work.writtenByMe}" or "${tr.work.aiDirected}".\n\n` : ''}${projectLines.join('\n\n')}
 
-## Technologies
+## Skills
 
-- ${tr.skills.use}: ${skills.use.join(', ')}
+- ${tr.skills.areas}: ${skills.areas.en.join(', ')}
+- ${tr.skills.tools}: ${skills.tools.join(', ')}
 - ${tr.skills.learning}: ${skills.learning.en.join(', ')}
 
-${articlesSection}## Contact
+${recipesSection}## Contact
 
 - [Email](mailto:${contactInfo.email}): ${contactInfo.email}
 - [GitHub](${contactInfo.github})

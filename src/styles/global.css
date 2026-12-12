@@ -158,10 +158,12 @@ a:focus-visible {
 }
 
 /* Correo, GitHub, LinkedIn y X: iconos en vez de texto, para que la
-   cabecera quepa en una línea. Son hermanos de los enlaces de texto, así
-   que comparten su separación. */
+   cabecera quepa en una línea. El padding compensado con margen negativo
+   agranda el área táctil en móvil sin cambiar la separación visual. */
 .icon-link {
   display: inline-flex;
+  padding: 6px;
+  margin: -6px;
 }
 
 /* Botón de tema: muestra la luna en claro (pasa a oscuro) y el sol en
@@ -402,22 +404,6 @@ a:focus-visible {
   }
 }
 
-/* ---- Ahora ---- */
-.now {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.now li + li {
-  margin-top: 8px;
-}
-
-.now a,
-.now strong {
-  font-weight: 600;
-}
-
 /* ---- Proyectos ---- */
 .project + .project {
   margin-top: 28px;
@@ -429,12 +415,19 @@ a:focus-visible {
 
 .project-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 4px 10px;
 }
 
 .project-name {
+  margin: 0;
+  font-size: inherit;
   font-weight: 600;
+}
+
+.section-more {
+  margin: 20px 0 0;
 }
 
 /* La etiqueta de autoría. La de "escrito por mí" lleva más contraste:

@@ -76,14 +76,18 @@ export async function terminalCard(lang: Lang, site: URL) {
     if (job.url) out.push(link(job.url));
   });
 
-  section(tr.now.title);
-  tr.now.items.forEach((item, i) => {
-    if (i > 0) out.push('');
-    // El lead va en negrita; se marca sobre la primera línea ya partida
-    // porque los códigos ANSI descuadrarían el cálculo de columnas.
-    const [first, ...rest] = wrap(item.lead + item.text);
-    out.push(bold(item.lead) + first.slice(item.lead.length), ...rest);
-  });
+  // Como en la portada web: sin artículos publicados, no hay sección.
+  const articles = await getArticles(lang);
+  if (articles.length) {
+    section(tr.articles.title);
+    articles.slice(0, 5).forEach((article, i) => {
+      if (i > 0) out.push('');
+      const { title, date } = article.entry.data;
+      out.push(row(title, formatDate(date, lang)));
+      out.push(link(`${base}${articleHref(lang, article.slug)}`));
+    });
+    out.push('', `${tr.terminal.allArticles}: ${link(`${base}${articlesPath[lang]}`)}`);
+  }
 
   section(tr.work.title);
   projects.forEach((project, i) => {
@@ -95,24 +99,19 @@ export async function terminalCard(lang: Lang, site: URL) {
     out.push(repo ? link(repoUrl(repo)) : dim(tr.work.privateRepo));
     if (project.live) out.push(link(project.live));
     if (project.model) out.push(link(project.model));
+    if (project.page) out.push(link(`${base}${project.page[lang]}`));
   });
 
   section(tr.skills.title);
-  const pad = Math.max(tr.skills.use.length, tr.skills.learning.length) + 2;
-  out.push(bold(tr.skills.use.padEnd(pad)) + skills.use.join(', '));
-  out.push(bold(tr.skills.learning.padEnd(pad)) + skills.learning[lang].join(', '));
-
-  // Como en la cabecera de la web: sin artículos publicados, no hay sección.
-  const articles = await getArticles(lang);
-  if (articles.length) {
-    section(tr.articles.title);
-    articles.slice(0, 5).forEach((article, i) => {
-      if (i > 0) out.push('');
-      const { title, date } = article.entry.data;
-      out.push(row(title, formatDate(date, lang)));
-      out.push(link(`${base}${articleHref(lang, article.slug)}`));
-    });
-    out.push('', `${tr.terminal.allArticles}: ${link(`${base}${articlesPath[lang]}`)}`);
+  const skillRows: [string, string][] = [
+    [tr.skills.areas, skills.areas[lang].join(', ')],
+    [tr.skills.tools, skills.tools.join(', ')],
+    [tr.skills.learning, skills.learning[lang].join(', ')],
+  ];
+  const pad = Math.max(...skillRows.map(([label]) => label.length)) + 2;
+  for (const [label, value] of skillRows) {
+    const [first, ...rest] = wrap(value, WIDTH - pad);
+    out.push(bold(label.padEnd(pad)) + first, ...rest.map((line) => ' '.repeat(pad) + line));
   }
 
   out.push('', dim(tr.terminal.otherLang));

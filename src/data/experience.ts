@@ -26,8 +26,8 @@ export const experience: Job[] = [
     // entrevistan y atención por WhatsApp. Sin nombres de herramientas,
     // modelos, cifras ni clientes.
     desc: {
-      en: "I work on observability for Hirevoice's AI agents, which interview candidates by voice and talk to them on WhatsApp. I find where conversations go wrong and verify that those detections are accurate. I'm also building the foundation to measure whether a prompt change improves an agent before it ships.",
-      es: 'Trabajo en la observabilidad de los agentes de IA de Hirevoice, que entrevistan a candidatos por voz y los atienden por WhatsApp. Identifico dónde fallan las conversaciones y verifico que esas detecciones sean precisas. También armo la base para medir si un cambio de prompt mejora a un agente antes de publicarlo.',
+      en: "I work on observability for Hirevoice's AI agents, which interview candidates by voice and talk to them on WhatsApp. I detect where conversations go wrong and verify that those detections are accurate. I'm also building the foundation to measure whether a prompt change improves an agent before it ships.",
+      es: 'Trabajo en la observabilidad de los agentes de IA de Hirevoice, que entrevistan a candidatos por voz y los atienden por WhatsApp. Detecto dónde fallan las conversaciones y verifico que esas detecciones sean precisas. También armo la base para medir si un cambio de prompt mejora a un agente antes de publicarlo.',
     },
   },
 ];
